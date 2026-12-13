@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hooriyah Amir Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500..700&display=swap">
+<style>
+/* Concept: a quiet academic portfolio for emailing professors. Warm paper, forest green and sage, one rose accent.
+   Torn-paper bands are kept but gentle. Each featured project reads as a short case study:
+   problem, approach, results, limitations, with a demo recording and screenshots from the real system. */
+:root {
+  --bg: #f6f1e9;
+  --surface: #fffdf9;
+  --ink: #1c2a22;
+  --muted: #56635a;
+  --line: #e2d9ca;
+  --forest: #254230; --on-forest: #fbf6ee; --forest-edge: #3d6b4c;
+  --sage: #cfdcba; --sage-edge: #e6eed8; --sage-soft: #e8f0dc;
+  --blush: #f8d9e4;
+  --accent: #b0305f;
+  --pink: #ff4d94;
+  --chip: #edf2e3;
+  --shadow: rgba(40, 40, 30, .3);
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1712; --surface: #18241d; --ink: #eef2ea; --muted: #a9b8ac; --line: #2a3b30;
+    --forest: #315a41; --forest-edge: #4a7d5c; --sage: #22382a; --sage-edge: #2f4d3a; --sage-soft: #1e3025;
+    --blush: #3a2432; --accent: #ff9cc5; --pink: #ff7ab0; --chip: #223329; --shadow: rgba(0, 0, 0, .6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1712; --surface: #18241d; --ink: #eef2ea; --muted: #a9b8ac; --line: #2a3b30;
+  --forest: #315a41; --forest-edge: #4a7d5c; --sage: #22382a; --sage-edge: #2f4d3a; --sage-soft: #1e3025;
+  --blush: #3a2432; --accent: #ff9cc5; --pink: #ff7ab0; --chip: #223329; --shadow: rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.65; margin: 0; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+main { overflow-x: clip; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; font-family: var(--f-serif); font-weight: 600; letter-spacing: -.01em; }
+p { margin: 0; }
+.wrap { max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* torn paper bands (gentle) */
+.band { position: relative; isolation: isolate; padding-block: clamp(3rem, 6.5vw, 5rem); }
+.band::before, .band::after { content: ""; position: absolute; left: -40px; right: -40px; z-index: -1; pointer-events: none; }
+.band::after { top: -14px; bottom: -12px; background: var(--b-edge); filter: url(#tornA); }
+.band::before { top: -6px; bottom: -6px; background: var(--b); filter: url(#tornB); }
+.band.sage { --b: var(--sage); --b-edge: var(--sage-edge); }
+.band.forest { --b: var(--forest); --b-edge: var(--forest-edge); color: var(--on-forest); }
+.band.plain { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.eyebrow { font-size: .74rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: .7rem; }
+.forest .eyebrow { color: #cfe3c6; }
+.h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
+.rule { display: block; width: 3.2rem; height: 4px; border-radius: 4px; background: var(--pink); margin-top: .9rem; }
+.sub { color: var(--muted); max-width: 40rem; margin-top: 1rem; }
+.forest .sub { color: #dbe9d4; }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .62rem 1.25rem; border-radius: 999px; font-weight: 600; font-size: .92rem; text-decoration: none; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); transition: transform .2s ease, box-shadow .2s ease; }
+.btn.primary { background: var(--forest); color: var(--on-forest); border-color: var(--forest); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px -10px var(--shadow); }
+.forest .btn { border-color: var(--on-forest); color: var(--on-forest); background: transparent; }
+.forest .btn.primary { background: var(--on-forest); color: var(--forest); }
+
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; margin: 0; padding: 0; }
+.chip { font-size: .82rem; font-weight: 600; padding: .22rem .75rem; border-radius: 999px; background: var(--chip); border: 1px solid var(--line); }
+.tag { font-size: .72rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; border: 1.2px solid var(--line); color: var(--muted); }
+.tags { display: flex; gap: .35rem; flex-wrap: wrap; }
+.status { font-size: .66rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: .18rem .65rem; border-radius: 999px; white-space: nowrap; border: 1.4px solid #1c2a22; color: #1c2a22; }
+.status.ok { background: #cdf0dc; } .status.wip { background: #ffe9a8; } .status.plan { background: #f0dcff; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; padding-block: .7rem .4rem; background: linear-gradient(var(--bg) 72%, transparent); }
+.nav-in { display: flex; align-items: center; justify-content: space-between; gap: .4rem 1rem; flex-wrap: wrap; background: var(--surface); border-radius: 26px; padding: .4rem .5rem .4rem 1.1rem; box-shadow: 0 8px 22px -16px var(--shadow), 0 0 0 1px var(--line); }
+.brand { font-family: var(--f-serif); font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.nav ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav ul a { display: block; padding: .3rem .8rem; border-radius: 999px; font-size: .88rem; font-weight: 600; color: var(--ink); text-decoration: none; transition: background .2s; }
+.nav ul a:hover { background: var(--chip); }
+.nav .btn { padding: .38rem 1rem; font-size: .85rem; }
+
+/* hero */
+.hero { padding-block: 2rem 4rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.hero h1 { font-size: clamp(2.7rem, 7vw, 4.6rem); line-height: 1.05; letter-spacing: -.025em; }
+.hero h1 span { color: var(--accent); }
+.role { margin-top: 1rem; font-family: var(--f-serif); font-weight: 500; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.35; max-width: 32rem; }
+.lede { margin-top: .9rem; color: var(--muted); max-width: 33rem; }
+.cta { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.6rem; }
+.glance { position: relative; isolation: isolate; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 1.6rem; box-shadow: 0 22px 36px -26px var(--shadow); }
+.glance::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blush); border-radius: 22px; transform: translate(-7px, 7px); }
+.glance h2 { font-size: 1.25rem; margin-bottom: 1rem; }
+.glance dl { margin: 0; display: grid; gap: .9rem; }
+.glance dt { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.glance dd { margin: .15rem 0 0; font-size: .95rem; }
+.glance .chips { margin-top: .35rem; }
+
+/* research interests */
+.ri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2rem; }
+.ri article { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; display: flex; flex-direction: column; gap: .6rem; box-shadow: 0 14px 24px -20px var(--shadow); }
+.ri h3 { font-size: 1.2rem; line-height: 1.25; }
+.ri p { font-size: .93rem; color: var(--muted); }
+.ri a { margin-top: auto; font-size: .88rem; font-weight: 700; }
+.ri .ic { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--sage-soft); color: var(--ink); }
+.ri svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* about */
+.about { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2.5rem; margin-top: 1.5rem; }
+.about p + p { margin-top: 1rem; }
+.facts { list-style: none; margin: 0; padding: 0 0 0 1.2rem; display: grid; gap: .9rem; border-left: 3px solid var(--pink); align-self: start; }
+.facts b { display: block; font-family: var(--f-serif); font-weight: 600; font-size: 1.05rem; }
+.facts span { color: var(--muted); font-size: .92rem; }
+
+/* featured projects */
+.pj { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: clamp(1.1rem, 3vw, 2rem); margin-top: 1.8rem; box-shadow: 0 24px 40px -30px var(--shadow); }
+.pj-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+.pj .lab { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pj h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; margin-top: .4rem; }
+.pj .sum { margin-top: .7rem; color: var(--muted); }
+.rows { margin: 1.1rem 0 0; display: grid; gap: .85rem; }
+.rows dt { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rows dd { margin: .1rem 0 0; font-size: .94rem; }
+.pj .tags { margin-top: 1.1rem; }
+.pj .cta { margin-top: 1.2rem; }
+.shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #0c0b16; box-shadow: 0 18px 30px -22px var(--shadow); }
+.shot-bar { display: flex; align-items: center; gap: .35rem; padding: .5rem .8rem; background: var(--chip); border-bottom: 1px solid var(--line); font-size: .76rem; color: var(--muted); }
+.shot-bar i { width: .6rem; height: .6rem; border-radius: 50%; background: var(--line); display: block; }
+.shot-bar span { margin-left: .5rem; }
+.shot video { display: block; width: 100%; height: auto; background: #0c0b16; aspect-ratio: 1100 / 444; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; margin-top: 1.3rem; }
+.thumbs figure { margin: 0; }
+.thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 540; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #0c0b16; transition: transform .3s ease; }
+.thumbs figure:hover img { transform: translateY(-3px); }
+.thumbs figcaption { margin-top: .35rem; font-size: .78rem; color: var(--muted); }
+
+/* more projects */
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; max-width: 46rem; }
+.mini { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.15rem; display: flex; flex-direction: column; gap: .5rem; min-width: 0; transition: transform .25s ease, box-shadow .25s ease; }
+.mini:hover { transform: translateY(-4px); box-shadow: 0 16px 24px -18px var(--shadow); }
+.mini .top { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; }
+.mini h3 { font-size: 1.08rem; line-height: 1.25; }
+.mini p { font-size: .88rem; color: var(--muted); }
+.mini .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; padding-top: .3rem; }
+.mini a { font-size: .85rem; font-weight: 700; }
+
+/* skills */
+.skill-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2rem; margin-top: 1.8rem; }
+.skill-grid h3, .course h3 { font-size: 1.1rem; margin-bottom: .6rem; }
+.course { margin-top: 2rem; }
+
+/* background */
+.steps { list-style: none; margin: 1.8rem 0 0; padding: 0; max-width: 46rem; border-left: 2px solid var(--line); }
+.steps li { position: relative; padding: 0 0 1.6rem 1.6rem; }
+.steps li::before { content: ""; position: absolute; left: -.5rem; top: .35rem; width: .85rem; height: .85rem; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 4px var(--bg); }
+.steps .when { font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.steps h3 { font-size: 1.15rem; margin: .15rem 0 .25rem; }
+.steps p { color: var(--muted); font-size: .94rem; }
+
+/* contact */
+.contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+.contact .lede { color: #dbe9d4; margin-top: 1rem; max-width: 36rem; }
+.foot-line { margin-top: 2.5rem; font-size: .82rem; color: #cfe3c6; }
+
+.sw { margin-top: 1.6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.2rem clamp(1rem, 3vw, 1.6rem); }
+.sw-h { font-size: 1.05rem; margin-bottom: .4rem; }
+.sw-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.sw-list li + li { border-top: 1px solid var(--line); }
+.sw-list a { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .3rem 1.2rem; padding: .7rem 0; color: var(--ink); text-decoration: none; }
+.sw-list a:hover b { color: var(--accent); }
+.sw-list b { font-family: var(--f-serif); font-weight: 600; }
+.sw-list span { color: var(--muted); font-size: .92rem; }
+.sub-head { margin-top: 2.6rem; }
+.sub-head .eyebrow { margin: 0; padding-top: 1rem; border-top: 2px solid var(--line); }
+.mail { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin-top: 1.4rem; }
+.mail code { font: 600 1.05rem var(--f-body); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); padding: .4rem .8rem; border-radius: 10px; user-select: all; overflow-wrap: anywhere; }
+.mail button { font: 600 .85rem var(--f-body); cursor: pointer; padding: .45rem 1rem; border-radius: 999px; border: 1.5px solid var(--on-forest); background: transparent; color: var(--on-forest); }
+.mail button:hover { background: var(--on-forest); color: var(--forest); }
+@media (max-width: 700px) { .sw-list a { grid-template-columns: minmax(0, 1fr); } }
+
+.recog { margin-top: 1.2rem; max-width: 46rem; }
+.recog h3 { font-size: 1.25rem; margin-bottom: .6rem; }
+.recog-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.recog-list li { padding: .8rem 0; border-top: 1px solid var(--line); display: grid; gap: .15rem; }
+.recog-list b { font-family: var(--f-serif); font-weight: 600; }
+.recog-list span { color: var(--muted); font-size: .94rem; }
+.stmt { margin: 1.4rem 0 0; max-width: 46rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--pink); border-radius: 14px; padding: 1.2rem 1.4rem; }
+.stmt h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+.stmt p + p { margin-top: .7rem; }
+.flow { margin-top: 1.4rem; }
+.flow-h { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .6rem; }
+.flow ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; }
+.flow li { position: relative; background: var(--chip); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .85rem; display: grid; gap: .15rem; align-content: start; }
+.flow li + li::before { content: "\2192"; position: absolute; left: -.85rem; top: 50%; translate: 0 -50%; font-size: .95rem; color: var(--accent); font-weight: 700; z-index: 1; }
+.flow b { font-family: var(--f-serif); font-weight: 600; font-size: .95rem; }
+.flow span { font-size: .8rem; color: var(--muted); line-height: 1.4; }
+@media (max-width: 860px) { .flow ol { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; } .flow li + li::before { content: "\2193"; left: 50%; top: -1.05rem; translate: -50% 0; } }
+.rv { translate: 0 28px; scale: .985; transition: translate .8s cubic-bezier(.2, .8, .2, 1) var(--rd, 0s), scale .8s cubic-bezier(.2, .8, .2, 1) var(--rd, 0s); }
+.rv.in { translate: 0 0; scale: 1; }
+
+@media (max-width: 1000px) {
+  .pj-grid { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero-grid, .about { grid-template-columns: minmax(0, 1fr); }
+  .ri { grid-template-columns: minmax(0, 1fr); }
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .more { grid-template-columns: minmax(0, 1fr); }
+  .nav-in { padding-left: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="tornA" x="-3%" y="-6%" width="106%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022 0.011" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="tornB" x="-3%" y="-6%" width="106%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.012" numOctaves="4" seed="21" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-in">
+      <a class="brand" href="#top">Hooriyah Amir</a>
+      <nav aria-label="Sections">
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#background">Background</a></li>
+        </ul>
+      </nav>
+      <a class="btn primary" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">BS Computer Science · AI/ML · HITMS, Hyderabad</p>
+        <h1>Hooriyah <span>Amir</span></h1>
+        <p class="role">Computer science student working on machine learning for network security and data analytics.</p>
+        <p class="lede">I build and evaluate machine learning systems, from intrusion detection to sales forecasting. I am looking for research and Master's opportunities abroad.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="https://github.com/hooriyahamir123" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://linkedin.com/in/hooriyah-amir-1909a5339" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <aside class="glance" aria-label="At a glance">
+        <h2>At a glance</h2>
+        <dl>
+          <div><dt>Education</dt><dd>BS Computer Science, Hyderabad Institute of Technology and Management Sciences (HITMS), Pakistan</dd></div>
+          <div><dt>Status</dt><dd>Third year, AI/ML specialisation, currently enrolled</dd></div>
+          <div><dt>CGPA</dt><dd>3.3 / 4.0 after four semesters</dd></div>
+          <div><dt>Interests</dt><dd><ul class="chips"><li class="chip">Anomaly detection</li><li class="chip">Network security</li><li class="chip">Forecasting</li><li class="chip">Customer segmentation</li><li class="chip">Human-AI collaboration</li></ul></dd></div>
+          <div><dt>Looking for</dt><dd>Master's and research opportunities abroad, with scholarship support</dd></div>
+          <div><dt>Email</dt><dd><a href="#contact">hooriyahamir123@gmail.com</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band sage" id="research">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Research interests</p>
+        <h2 class="h2">What I have worked on, and want to study further</h2>
+        <span class="rule"></span>
+        <blockquote class="stmt"><h3>Research statement</h3><p>I am interested in how people and AI can work together, and in using AI in practical ways that help people do more. My projects follow this idea: SecureShield helps defenders find attacks they have not seen before, NetSentinel trains people to triage security alerts, Insight Studio helps analysts understand what drives sales growth, and Skill Gap Analyzer helps learners decide what to study next.</p><p>I want to study how to build AI systems that are accurate, honestly evaluated and useful to the people who rely on them. I am looking for a research group where I can learn to do this rigorously.</p></blockquote>
+        <p class="sub">These topics come from my coursework projects. Each one links to the project where I applied it.</p>
+      </div>
+      <div class="ri">
+        <article class="rv">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L20 6 V12 C20 16.5 16.5 20 12 21 C7.5 20 4 16.5 4 12 V6 Z"/><path d="M9 12 L11 14 L15 10"/></svg></span>
+          <h3>Anomaly detection for network security</h3>
+          <p>Finding attacks that a model has never seen, using unsupervised learning trained on normal traffic.</p>
+          <a href="#secureshield">See SecureShield</a>
+        </article>
+        <article class="rv" style="--rd:.08s">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 H21 M3 20 V4"/><path d="M6 15 L10 10 L13 13 L19 6"/></svg></span>
+          <h3>Forecasting and growth analysis</h3>
+          <p>Telling real growth apart from seasonality and one-off orders, with honest chronological evaluation.</p>
+          <a href="#insight">See Insight Studio</a>
+        </article>
+        <article class="rv" style="--rd:.16s">
+          <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.4"/><circle cx="17" cy="7" r="2.4"/><circle cx="12" cy="17" r="2.4"/><path d="M9 9.2 L11 15 M15.4 9 L13 15"/></svg></span>
+          <h3>Clustering and customer analytics</h3>
+          <p>Grouping customers and checking that the groups are stable, not just visually convincing.</p>
+          <a href="#insight">See Insight Studio</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band plain" id="about">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">About</p>
+        <h2 class="h2">About me</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="about">
+        <div>
+          <p class="rv">I am a third-year computer science student specialising in AI and machine learning. I like projects where a model has to be tested honestly: held-out data, clear baselines, and a plain statement of what the results do not show.</p>
+          <p class="rv">Alongside machine learning I build web applications in JavaScript and React, which helps me turn analysis into tools that other people can use. I am working toward a Master's degree in computer science or AI abroad, and I would like to join a research group where I can learn how to do research properly.</p>
+        </div>
+        <ul class="facts rv">
+          <li><b>Machine learning</b><span>scikit-learn, anomaly detection, forecasting, clustering</span></li>
+          <li><b>Software</b><span>Python, JavaScript, React, Flask, Streamlit</span></li>
+          <li><b>Languages</b><span>English, Urdu</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sage" id="projects">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Selected projects</p>
+        <h2 class="h2">Five projects, written up as short case studies</h2>
+        <span class="rule"></span>
+        <p class="sub">SecureShield, NetSentinel and Insight Studio were built in teams. The demo recordings and screenshots are from the running systems. Each repository has a README with the full details.</p>
+      </div>
+
+      <div class="sw rv">
+        <h3 class="sw-h">At a glance</h3>
+        <ul class="sw-list">
+          <li><a href="#secureshield"><b>SecureShield</b><span>Anomaly detection for network security. On attack types left out of training, Isolation Forest detected 66.6% and Random Forest 29.6%.</span></a></li>
+          <li><a href="#insight"><b>Insight Studio</b><span>Forecasting and customer analytics. Holt-Winters gave about 7% lower MAE than seasonal-naive; the 10% target was not met.</span></a></li>
+          <li><a href="#netsentinel"><b>NetSentinel</b><span>Rule-based intrusion detection with a C++ engine, checked against a JavaScript implementation.</span></a></li>
+          <li><a href="#skillgap"><b>AI Skill Gap Analyzer</b><span>Compares skills with job roles and orders a learning roadmap.</span></a></li>
+          <li><a href="#oslab"><b>OSLab</b><span>Operating systems simulator with unit tests on worked examples.</span></a></li>
+        </ul>
+      </div>
+      <article class="pj rv" id="secureshield">
+        <div class="pj-grid">
+          <div>
+            <div class="shot">
+              <div class="shot-bar"><i></i><i></i><i></i><span>SecureShield demo recording</span></div>
+              <video controls preload="metadata" playsinline poster="media/ss-dashboard.jpg" aria-label="Demo recording of the SecureShield dashboard"><source src="media/ss-demo.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div>
+            <p class="lab">Team project · Information Security</p>
+            <h3>SecureShield: AI-powered IDS/IPS</h3>
+            <p class="sum">A prototype intrusion detection and prevention system that looks for network attacks it has not seen before.</p>
+            <p class="sum"><b>My part:</b> I was a developer on this team project.</p>
+            <dl class="rows">
+              <div><dt>Problem</dt><dd>Supervised intrusion detectors depend on labelled attacks and can miss unfamiliar ones.</dd></div>
+              <div><dt>Approach</dt><dd>Features extracted from traffic with Scapy. Isolation Forest and One-Class SVM are trained on normal traffic only and compared with a supervised Random Forest on NSL-KDD (125,973 training and 22,544 test records). A Flask dashboard adds an attack simulation lab, firewall rules, reports and logs.</dd></div>
+              <div><dt>Results</dt><dd>On attack types left out of training, Isolation Forest detected 66.6% and Random Forest 29.6%. Isolation Forest also reached 80.8% accuracy with a 2.5% false positive rate on the full test set.</dd></div>
+              <div><dt>Limitations</dt><dd>NSL-KDD is an older benchmark and live testing used simulated traffic. This is a research prototype, not a production security system.</dd></div>
+            </dl>
+            <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Scapy</span><span class="tag">Flask</span><span class="tag">NSL-KDD</span></div>
+            <div class="cta"><a class="btn primary" href="https://github.com/hooriyahamir123/SecureShield" target="_blank" rel="noopener">View on GitHub</a></div>
+          </div>
+        </div>
+        <div class="flow rv" aria-label="How it works"><p class="flow-h">How it works</p><ol><li><b>Network traffic</b><span>PCAP file or live capture</span></li><li><b>Feature extraction</b><span>Scapy builds flow features</span></li><li><b>Three models</b><span>Isolation Forest, One-Class SVM, Random Forest</span></li><li><b>Dashboard</b><span>Alerts, attack lab, reports, logs</span></li></ol></div>
+        <div class="thumbs">
+          <figure><img loading="lazy" src="media/ss-dashboard.jpg" alt="SecureShield dashboard with traffic statistics"><figcaption>Dashboard</figcaption></figure>
+          <figure><img loading="lazy" src="media/ss-lab.jpg" alt="SecureShield attack simulation lab"><figcaption>Attack simulation lab</figcaption></figure>
+          <figure><img loading="lazy" src="media/ss-clusters.jpg" alt="PCA view of anomaly clusters for a scan"><figcaption>Anomaly clusters in a scan</figcaption></figure>
+          <figure><img loading="lazy" src="media/ss-performance.jpg" alt="Model comparison on the NSL-KDD benchmark"><figcaption>NSL-KDD model comparison</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="pj rv" id="insight">
+        <div class="pj-grid">
+          <div>
+            <div class="shot">
+              <div class="shot-bar"><i></i><i></i><i></i><span>Insight Studio demo recording</span></div>
+              <video controls preload="metadata" playsinline poster="media/is-overview.jpg" aria-label="Demo recording of the Insight Studio dashboard"><source src="media/is-demo.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div>
+            <p class="lab">Team project of four · Data Mining</p>
+            <h3>Insight Studio: Sales Forecasting and Growth Analysis</h3>
+            <p class="sum">An analytics dashboard that separates real business growth from seasonal patterns and one-off bulk orders.</p>
+            <p class="sum"><b>My part:</b> I was a developer on this team project.</p>
+            <dl class="rows">
+              <div><dt>Problem</dt><dd>When sales rise, is it genuine growth, seasonality, or a few large orders?</dd></div>
+              <div><dt>Approach</dt><dd>Four forecasting methods compared on Superstore sales with a chronological split (2014 to 2016 for training, 2017 for testing). K-Means customer segments validated with silhouette score and ARI stability. Unusual orders flagged with Robust Z-Score and Isolation Forest. The dashboard has 13 pages, including a what-if discount simulator.</dd></div>
+              <div><dt>Results</dt><dd>Holt-Winters, implemented from scratch, gave about a 7% lower MAE than the seasonal-naive baseline. Our target was 10%, so it was not met, and the dashboard reports this openly.</dd></div>
+              <div><dt>Limitations</dt><dd>Only four years of monthly data, so forecasts are indicative. Findings show associations, not causes.</dd></div>
+            </dl>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">Streamlit</span><span class="tag">Flask</span></div>
+            <div class="cta"><a class="btn primary" href="https://github.com/hooriyahamir123/InsightStudio" target="_blank" rel="noopener">View on GitHub</a></div>
+          </div>
+        </div>
+        <div class="flow rv" aria-label="How it works"><p class="flow-h">How it works</p><ol><li><b>Sales data</b><span>Superstore orders</span></li><li><b>Chronological split</b><span>2014 to 2016 train, 2017 test</span></li><li><b>Four forecasting methods</b><span>Compared by MAE</span></li><li><b>Baseline check</b><span>Against seasonal-naive</span></li></ol></div>
+        <div class="thumbs">
+          <figure><img loading="lazy" src="media/is-overview.jpg" alt="Insight Studio overview page"><figcaption>Overview</figcaption></figure>
+          <figure><img loading="lazy" src="media/is-forecast.jpg" alt="Forecast page comparing models on a hold-out period"><figcaption>Forecast on a hold-out period</figcaption></figure>
+          <figure><img loading="lazy" src="media/is-segments.jpg" alt="Customer segments page"><figcaption>Customer segments</figcaption></figure>
+          <figure><img loading="lazy" src="media/is-anomalies.jpg" alt="Unusual orders and months page"><figcaption>Unusual orders and months</figcaption></figure>
+        </div>
+      </article>
+
+
+      <div class="rv sub-head"><p class="eyebrow">More coursework projects</p></div>
+      <article class="pj rv" id="netsentinel">
+        <div class="pj-grid">
+          <div>
+            <div class="shot">
+              <div class="shot-bar"><i></i><i></i><i></i><span>NetSentinel demo recording</span></div>
+              <video controls preload="metadata" playsinline poster="media/ns-game.jpg" aria-label="Demo recording of NetSentinel"><source src="media/ns-demo.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div>
+            <p class="lab">Team project · Information Security Lab</p>
+            <h3>NetSentinel: SOC Defender</h3>
+            <p class="sum">A rule-based intrusion detection tool with a C++ engine, wrapped in a game-style interface that trains users to triage security alerts.</p>
+            <p class="sum"><b>My part:</b> I worked on the backend of this group project.</p>
+            <dl class="rows">
+              <div><dt>Problem</dt><dd>Learning to read network logs and tell real attacks from false alarms needs practice, and rule thresholds are hard to reason about in the abstract.</dd></div>
+              <div><dt>Approach</dt><dd>Five detection rules (failed logins, high event rate, risky ports, port scans and blacklisted sources) run on simulated live traffic or an uploaded CSV. The same rules are implemented in a C++17 engine, and the app sends it the same input to compare results. A rule tuning lab shows how changing thresholds changes attacks caught and false alarms. A five-level game lets the user escalate or dismiss cases.</dd></div>
+              <div><dt>Results</dt><dd>A built-in test table covers known-answer, boundary, false-alert and input-validation cases. Alerts can be downloaded as a log or CSV.</dd></div>
+              <div><dt>Limitations</dt><dd>Detection is threshold-based, not learned. It alerts only and does not block traffic, and the live feed is simulated.</dd></div>
+            </dl>
+            <div class="tags"><span class="tag">C++17</span><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">JavaScript</span></div>
+            <div class="cta"><a class="btn primary" href="https://github.com/hooriyahamir123/netsentinel-project" target="_blank" rel="noopener">View on GitHub</a></div>
+          </div>
+        </div>
+        <div class="flow rv" aria-label="How it works"><p class="flow-h">How it works</p><ol><li><b>Traffic</b><span>Simulated live feed or CSV</span></li><li><b>Five rules</b><span>Failed logins, event rate, risky ports, port scan, blacklist</span></li><li><b>Alerts</b><span>Threat level and alert feed</span></li><li><b>Cross-check</b><span>JavaScript and C++ results compared</span></li></ol></div>
+        <div class="thumbs">
+          <figure><img loading="lazy" src="media/ns-game.jpg" alt="NetSentinel game view with radar and case file"><figcaption>Alert triage game</figcaption></figure>
+          <figure><img loading="lazy" src="media/ns-live.jpg" alt="Live traffic monitor with alert feed"><figcaption>Live traffic monitor</figcaption></figure>
+          <figure><img loading="lazy" src="media/ns-analyze.jpg" alt="CSV analysis with alert log"><figcaption>CSV analysis</figcaption></figure>
+          <figure><img loading="lazy" src="media/ns-tests.jpg" alt="Test table of detection rules"><figcaption>Rule tests</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="pj rv" id="skillgap">
+        <div class="pj-grid">
+          <div>
+            <div class="shot">
+              <div class="shot-bar"><i></i><i></i><i></i><span>Skill Gap Analyzer demo recording</span></div>
+              <video controls preload="metadata" playsinline poster="media/sg-dashboard.jpg" aria-label="Demo recording of the AI Skill Gap Analyzer"><source src="media/sg-demo.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div>
+            <p class="lab">University project · AI Lab</p>
+            <h3>AI Skill Gap Analyzer</h3>
+            <p class="sum">A web app that compares a person's skills with a target job role and turns the gaps into an ordered learning roadmap.</p>
+            <p class="sum"><b>My part:</b> I developed this project.</p>
+            <dl class="rows">
+              <div><dt>Problem</dt><dd>Learners often do not know which missing skills matter most for a role, or in what order to learn them.</dd></div>
+              <div><dt>Approach</dt><dd>Skills are extracted from a resume or a job description with regex matching and a spaCy pipeline, with fuzzy matching for typos. TF-IDF cosine similarity gives partial credit for related skills. A weighted match score marks each skill strong, partial or missing. A NetworkX prerequisite graph with topological sorting orders the roadmap. FastAPI backend, React frontend, SQLite for accounts, progress and study logs.</dd></div>
+              <div><dt>Results</dt><dd>Beyond the analysis, it has a what-if simulator, a quick-wins view that ranks steps by match gain per hour, and a comparison across roles. Automated tests cover the engine, the API and 16 database checks.</dd></div>
+              <div><dt>Limitations</dt><dd>Role weights are hand-written estimates, not computed from real job postings. Only about 55 skills and 3 roles are supported, and scanned PDFs are not. The extraction test uses 5 labelled samples.</dd></div>
+            </dl>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">spaCy</span><span class="tag">NetworkX</span><span class="tag">React</span><span class="tag">SQLite</span></div>
+            <div class="cta"><a class="btn primary" href="https://github.com/hooriyahamir123/skill-gap-analyzer" target="_blank" rel="noopener">View on GitHub</a></div>
+          </div>
+        </div>
+        <div class="flow rv" aria-label="How it works"><p class="flow-h">How it works</p><ol><li><b>Input</b><span>Resume or job description</span></li><li><b>Skill extraction</b><span>Regex, spaCy, fuzzy matching</span></li><li><b>Match score</b><span>TF-IDF similarity and role weights</span></li><li><b>Roadmap</b><span>Prerequisite graph, topological order</span></li></ol></div>
+        <div class="thumbs">
+          <figure><img loading="lazy" src="media/sg-dashboard.jpg" alt="Skill Gap Analyzer dashboard"><figcaption>Dashboard</figcaption></figure>
+          <figure><img loading="lazy" src="media/sg-analyze.jpg" alt="Analyze page with role selection"><figcaption>Choose a role</figcaption></figure>
+          <figure><img loading="lazy" src="media/sg-gaps.jpg" alt="List of missing skills with weights"><figcaption>Missing skills</figcaption></figure>
+          <figure><img loading="lazy" src="media/sg-planner.jpg" alt="Study planner"><figcaption>Study planner</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="pj rv" id="oslab">
+        <div class="pj-grid">
+          <div>
+            <div class="shot">
+              <div class="shot-bar"><i></i><i></i><i></i><span>OSLab demo recording</span></div>
+              <video controls preload="metadata" playsinline poster="media/os-mission.jpg" aria-label="Demo recording of the OSLab operating system simulator"><source src="media/os-demo.mp4" type="video/mp4"></video>
+            </div>
+          </div>
+          <div>
+            <p class="lab">Operating Systems project</p>
+            <h3>OSLab: Interactive Operating System Simulator</h3>
+            <p class="sum">An educational simulator that teaches core operating systems algorithms through step-by-step visualisations and game-style missions.</p>
+            <p class="sum"><b>My part:</b> I developed this project.</p>
+            <dl class="rows">
+              <div><dt>Problem</dt><dd>Scheduling, paging, deadlock and disk algorithms are hard to follow from tables alone.</dd></div>
+              <div><dt>Approach</dt><dd>Four simulated modules: CPU scheduling (FCFS, SJF, Priority, Round Robin), page replacement (FIFO, LRU, Optimal), deadlock avoidance (Banker's safety algorithm) and disk scheduling (FCFS, SSTF, SCAN, C-SCAN). Each has an animated step viewer, an algorithm comparison and challenge levels with scoring. A fifth module reads live Linux process, memory and disk data, read-only.</dd></div>
+              <div><dt>Results</dt><dd>A unit test suite checks the algorithms against worked examples, for instance page faults of 15, 12 and 9 for FIFO, LRU and Optimal, and the safe sequence P1 P3 P4 P0 P2. A smoke test opens every page.</dd></div>
+              <div><dt>Limitations</dt><dd>It is a user-space teaching tool, not an operating system. It has no kernel, and progress is kept only for the current browser session.</dd></div>
+            </dl>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Matplotlib</span><span class="tag">unittest</span></div>
+            <div class="cta"><a class="btn primary" href="https://github.com/hooriyahamir123/OperatingSystemStimulator" target="_blank" rel="noopener">View on GitHub</a></div>
+          </div>
+        </div>
+        <div class="thumbs">
+          <figure><img loading="lazy" src="media/os-mission.jpg" alt="OSLab mission control dashboard"><figcaption>Mission control</figcaption></figure>
+          <figure><img loading="lazy" src="media/os-memory.jpg" alt="Page replacement simulator"><figcaption>Page replacement</figcaption></figure>
+          <figure><img loading="lazy" src="media/os-disk.jpg" alt="Disk scheduling simulator"><figcaption>Disk scheduling</figcaption></figure>
+          <figure><img loading="lazy" src="media/os-cpu.jpg" alt="CPU scheduling challenge with Gantt chart"><figcaption>CPU scheduling challenge</figcaption></figure>
+        </div>
+      </article>
+
+
+
+
+
+    </div>
+  </section>
+
+  <section class="band plain" id="more">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">More projects</p>
+        <h2 class="h2">Web and data projects</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="more">
+        <article class="mini rv">
+          <div class="top"><h3>AI Chatbot</h3><span class="status ok">On GitHub</span></div>
+          <p>A chatbot built on the Gemini API.</p>
+          <div class="foot"><div class="tags"><span class="tag">Gemini API</span></div><a href="https://github.com/hooriyahamir123" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+        <article class="mini rv" style="--rd:.1s">
+          <div class="top"><h3>Weather App</h3><span class="status ok">On GitHub</span></div>
+          <p>A weather app that pulls its data from an API.</p>
+          <div class="foot"><div class="tags"><span class="tag">Web app</span></div><a href="https://github.com/hooriyahamir123" target="_blank" rel="noopener">GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band sage" id="skills">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Skills</p>
+        <h2 class="h2">Tools and coursework</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="skill-grid">
+        <div class="rv"><h3>Machine learning and data</h3><ul class="chips"><li class="chip">Python</li><li class="chip">scikit-learn</li><li class="chip">Pandas</li><li class="chip">NumPy</li><li class="chip">Matplotlib</li><li class="chip">Isolation Forest</li><li class="chip">K-Means</li><li class="chip">Holt-Winters forecasting</li></ul></div>
+        <div class="rv" style="--rd:.06s"><h3>Security</h3><ul class="chips"><li class="chip">Scapy</li><li class="chip">Packet and flow features</li><li class="chip">NSL-KDD</li><li class="chip">IDS/IPS concepts</li></ul></div>
+        <div class="rv"><h3>Web</h3><ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li><li class="chip">React</li><li class="chip">Vite</li><li class="chip">Flask</li><li class="chip">Streamlit</li><li class="chip">PHP</li><li class="chip">MySQL</li></ul></div>
+        <div class="rv" style="--rd:.06s"><h3>Tools</h3><ul class="chips"><li class="chip">Git and GitHub</li><li class="chip">Google Colab</li><li class="chip">Gemini API</li></ul></div>
+      </div>
+      <div class="course rv">
+        <h3>Languages and training</h3>
+        <ul class="chips"><li class="chip">English</li><li class="chip">Urdu</li><li class="chip">English and Urdu language course, 6 months, Gexton</li></ul>
+      </div>
+      <div class="course rv">
+        <h3>University coursework</h3>
+        <ul class="chips"><li class="chip">Data structures</li><li class="chip">Algorithms</li><li class="chip">Operating systems</li><li class="chip">Computer organisation</li><li class="chip">Data mining</li><li class="chip">Artificial intelligence</li><li class="chip">Information security</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band plain" id="background">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Background</p>
+        <h2 class="h2">Education and next steps</h2>
+        <span class="rule"></span>
+      </div>
+      <ol class="steps">
+        <li class="rv"><span class="when">Earlier</span><h3>HSC Part II, College of Excellence for Girls, Hyderabad</h3><p>Pre-Medical group, 2023 to 2024, before starting BS Computer Science.</p></li>
+        <li class="rv"><span class="when">Now</span><h3>BS Computer Science, HITMS, Hyderabad</h3><p>Third year, specialising in AI/ML. Building web projects alongside coursework through a 16-phase full-stack roadmap with daily data structures practice.</p></li>
+        <li class="rv"><span class="when">After graduation</span><h3>Master's in computer science or AI abroad</h3><p>Applying for scholarships and looking to join a research group.</p></li>
+      </ol>
+      <div class="rv recog">
+        <h3>Certificates and recognition</h3>
+        <ul class="recog-list">
+          <li><b>Ideapreneurship Summit 2025</b><span>Certificate of achievement for participation, University of Sufism and Modern Sciences, held on 25 February 2025 at SABS University, Jamshoro.</span></li>
+          <li><b>SET'25 Exhibition, HITMS</b><span>Certificate for contribution and participation in "Innovate and Create: Arduino Adventures and Beyond", 1st Seed of Emerging Technologies Exhibition, 24 February 2025.</span></li>
+          <li><b>School level</b><span>Certificate of appreciation for a Chemistry presentation (Excellence Education System, March 2024) and a best performance certificate in Zoology (Zubair Shaikh Academy).</span></li>
+        </ul>
+      </div>
+      <div class="rv recog">
+        <h3>Activities</h3>
+        <ul class="recog-list">
+          <li><b>Hoor's Hideout</b><span>I run a YouTube channel of animated short videos. I plan the stories and characters and produce them with AI tools such as Gemini, CapCut and Hailuo AI.</span></li>
+        
+          <li><b>Exhibitions and summits</b><span>Attended Ideapreneurship Summit 2025 and took part in the HITMS SET'25 technology exhibition (see certificates above).</span></li>
+        </ul>
+      </div>
+      <div class="rv recog">
+        <h3>References</h3>
+        <ul class="recog-list">
+          <li><b>Sir Azhar Ali Khaskheli</b><span>Teacher at HITMS, who taught me Object-Oriented Programming. Contact details available on request.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band forest contact" id="contact">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk about research</h2>
+        <p class="lede">I would be glad to hear about openings in your group, or to share more detail on any project above. Please email me, or message me on LinkedIn.</p>
+        <div class="mail"><code id="mail-addr">hooriyahamir123@gmail.com</code><button type="button" id="mail-copy">Copy email</button></div>
+        <div class="cta">
+          <a class="btn primary" href="https://linkedin.com/in/hooriyah-amir-1909a5339" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/hooriyahamir123" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="foot-line">Hooriyah Amir · Hyderabad, Pakistan</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var b = document.getElementById('mail-copy'), a = document.getElementById('mail-addr');
+  if (b && a) b.addEventListener('click', function () {
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy email'; }, 1800); };
+    try { navigator.clipboard.writeText(a.textContent).then(done, function () { var r = document.createRange(); r.selectNodeContents(a); var x = getSelection(); x.removeAllRanges(); x.addRange(r); b.textContent = 'Selected, press copy'; }); } catch (e) { var r = document.createRange(); r.selectNodeContents(a); var x = getSelection(); x.removeAllRanges(); x.addRange(r); }
+  });
+})();
+(function () {
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vh = window.innerHeight || 800;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (x) {
+        if (!x.isIntersecting) return;
+        var el = x.target; el.classList.add('in'); io.unobserve(el);
+        setTimeout(function () { el.classList.remove('rv', 'in'); }, 1600);
+      });
+    }, { threshold: .06, rootMargin: '0px 0px -4% 0px' });
+    document.querySelectorAll('.rv').forEach(function (el) {
+      if (el.getBoundingClientRect().top > vh * .92) io.observe(el);
+      else el.classList.remove('rv');
+    });
+  } else {
+    document.querySelectorAll('.rv').forEach(function (el) { el.classList.remove('rv'); });
+  }
+})();
+</script>
+
+</body>
+</html>
